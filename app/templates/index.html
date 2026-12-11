@@ -2,173 +2,96 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phishing Website Detection</title>
 
     <!-- Google Font -->
-
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
           rel="stylesheet">
 
     <!-- CSS -->
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-
     <div class="background"></div>
 
     <div class="container">
-
         <div class="card">
+            <h1>AI Phishing Detection System</h1>
+            <p class="subtitle">Hybrid CNN-BiLSTM + SHAP Cybersecurity Detection</p>
 
-            <h1>
-                AI Phishing Detection System
-            </h1>
-
-            <p class="subtitle">
-                Hybrid CNN + LSTM Cybersecurity Detection
-            </p>
-
-            <form action="/predict"
-                  method="POST">
-
+            <form action="/predict" method="POST">
                 <input type="text"
                        name="url"
                        placeholder="Enter Website URL..."
+                       value="{{ url | default('') }}"
                        required>
-
-                <button type="submit">
-                    Detect Website
-                </button>
-
+                <button type="submit">Detect Website</button>
             </form>
 
             {% if prediction_text %}
-
             <div class="result">
-
                 <h2>Analysis Result</h2>
 
-                <div class="url-box">
-
-                    {{ url }}
-
-                </div>
+                <div class="url-box">{{ url }}</div>
 
                 {% if "Phishing" in prediction_text %}
-
                 <div class="prediction phishing">
-
                     ⚠ {{ prediction_text }}
-
                 </div>
-
                 {% else %}
-
                 <div class="prediction safe">
-
                     ✔ {{ prediction_text }}
-
                 </div>
-
                 {% endif %}
 
-                <div class="confidence">
-
-                    Confidence Score
-
-                </div>
+                <div class="confidence">Confidence Score</div>
 
                 <div class="progress-bar">
-
                     <div class="progress"
-                        style="{{ 'width: %s%%' % (confidence | default(0) | int) }}">
-
+                         style="width: {{ confidence | default(0) | int }}%;">
                         {{ confidence | default(0) }}%
-
                     </div>
-
                 </div>
+
                 {% if explanation %}
-
-                 <div class="explain-box">
-
+                <div class="explain-box">
                     <h3>AI Threat Analysis</h3>
-
                     <ul>
-
                         {% for item in explanation %}
-
                         <li>{{ item }}</li>
-
                         {% endfor %}
-
                     </ul>
-
                 </div>
-
                 {% endif %}
+
+                {% if shap_explanation %}
                 <div class="result-box">
-
                     <h3>SHAP Explainable AI</h3>
-
                     <ul>
-                    {% for item in shap_explanation %}
-
-                    <li>
-
-                    {% if item.impact > 0 %}
-
-                    ⚠ {{ item.feature }}
-                    increased phishing probability
-                    ({{ "%.4f"|format(item.impact) }})
-
-                    {% else %}
-
-                    ✔ {{ item.feature }}
-                    decreased phishing probability
-                    ({{ "%.4f"|format(item.impact) }})
-
-                    {% endif %}
-
-                    </li>
-
-                    {% endfor %}
+                        {% for item in shap_explanation %}
+                        <li>
+                            {% if item.impact > 0 %}
+                            ⚠ {{ item.feature }} increased phishing probability ({{ "%.4f"|format(item.impact) }})
+                            {% else %}
+                            ✔ {{ item.feature }} decreased phishing probability ({{ "%.4f"|format(item.impact) }})
+                            {% endif %}
+                        </li>
+                        {% endfor %}
                     </ul>
-
                 </div>
-
-
-
-
-
+                {% endif %}
             </div>
+
             <div class="threat-card"
-                style="
-                border: 2px solid {{ threat_color }};
-                color: {{ threat_color }};
-                ">
-
-                Threat Level:
-                {{ threat_level }}
-
+                 style="border: 2px solid {{ threat_color }}; color: {{ threat_color }};">
+                Threat Level: {{ threat_level }}
             </div>
-
             {% endif %}
-
         </div>
-
     </div>
-
 </body>
 
 </html>
