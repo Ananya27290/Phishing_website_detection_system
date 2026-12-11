@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { width: 340px; font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #f8fafc; padding: 14px; margin: 0; }
+    h3 { margin: 0 0 6px 0; font-size: 16px; color: #38bdf8; }
+    #url { font-size: 11px; word-break: break-all; color: #94a3b8; background: #1e293b; padding: 6px; border-radius: 4px; }
+    .badge { padding: 8px; border-radius: 6px; font-weight: bold; text-align: center; margin: 10px 0; font-size: 13px; }
+    .safe { background: #065f46; color: #34d399; border: 1px solid #10b981; }
+    .danger { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
+    .section-title { font-size: 12px; font-weight: bold; color: #e2e8f0; margin-top: 8px; }
+    ul { padding-left: 18px; font-size: 12px; color: #cbd5e1; margin: 4px 0 8px 0; }
+    li { margin-bottom: 3px; }
+    .meta { font-size: 11px; color: #94a3b8; margin-top: 8px; border-top: 1px solid #1e293b; padding-top: 6px; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <h3>AI Phishing Defense</h3>
+  <div id="url">Scanning active tab...</div>
+  <div id="status" class="badge">Analyzing URL...</div>
+  
+  <div class="section-title">Top SHAP Feature Impacts:</div>
+  <ul id="shap-list"></ul>
+
+  <div class="section-title">Security Checks:</div>
+  <ul id="reasons"></ul>
+
+  <div id="meta" class="meta"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

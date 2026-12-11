@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+dataset/X_train.npy
+dataset/X_test.npy
+*.npy
+!dataset/dataset2/X_feat_train_dataset2.npy
+*.sql
+*.csv
+
